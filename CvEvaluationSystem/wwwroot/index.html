@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI CV Evaluator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Custom Modern Styling */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 3rem 1rem;
+        }
+
+        .main-container {
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .glass-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-bottom: none;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            border: 1px solid #dee2e6;
+            background-color: #f8f9fa;
+        }
+
+            .form-control:focus {
+                background-color: #ffffff;
+                box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+            }
+
+        .input-group-text {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .btn-primary-custom {
+            background: #0d6efd;
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary-custom:hover {
+                background: #0b5ed7;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(13, 110, 253, 0.25);
+            }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #e8f5e9;
+            border: 6px solid #198754;
+            color: #198754;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem auto;
+            box-shadow: 0 5px 15px rgba(25, 135, 84, 0.2);
+        }
+
+        .job-item {
+            background: #ffffff;
+            border: 1px solid #eaecf0;
+            border-left: 5px solid #0d6efd;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            padding: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .job-item:hover {
+                transform: translateX(5px);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            }
+
+        .salary-badge {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            font-weight: 600;
+        }
+
+        .loading-container {
+            padding: 3rem 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+
+        <div class="glass-card mb-4">
+            <div class="card-header-custom">
+                <i class="fa-solid fa-robot fa-3x mb-3 text-white-50"></i>
+                <h3 class="mb-0 fw-bold">AI CV Evaluation System</h3>
+                <p class="text-white-50 mb-0 mt-2 small">Powered by Gemini AI & Vector Database</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                <form id="cvForm">
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <label class="form-label text-muted fw-semibold small mb-1">Full Name</label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-regular fa-user"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0" id="name" placeholder="e.g. Ahmed Wael" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-muted fw-semibold small mb-1">Age</label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-hashtag"></i></span>
+                                <input type="number" class="form-control border-start-0 ps-0" id="age" placeholder="24" required>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-muted fw-semibold small mb-1">Country</label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-white border-end-0 text-muted"><i class="fa-solid fa-globe"></i></span>
+                                <input type="text" class="form-control border-start-0 ps-0" id="country" placeholder="Egypt" required>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <label class="form-label text-muted fw-semibold small mb-1">Upload Resume (PDF format)</label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-white border-end-0 text-danger"><i class="fa-solid fa-file-pdf"></i></span>
+                                <input type="file" class="form-control border-start-0 ps-0" id="cvFile" accept=".pdf" required>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4 pt-2">
+                            <button type="submit" class="btn btn-primary-custom text-white w-100 shadow" id="submitBtn">
+                                <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Analyze & Evaluate CV
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="loading" class="glass-card text-center loading-container d-none">
+            <div class="spinner-grow text-primary" style="width: 3.5rem; height: 3.5rem;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <h5 class="mt-4 fw-bold text-dark">AI is analyzing your resume...</h5>
+            <p class="text-muted small mb-0 mt-2">Extracting skills, assessing formatting, and matching jobs.</p>
+        </div>
+
+        <div id="resultCard" class="glass-card d-none mb-5">
+            <div class="card-body p-4 p-md-5 text-center">
+                <span class="badge bg-success bg-opacity-10 text-success mb-4 px-3 py-2 rounded-pill fw-semibold border border-success border-opacity-25">
+                    <i class="fa-solid fa-circle-check me-1"></i> Evaluation Complete
+                </span>
+
+                <div class="score-circle">
+                    <span id="scoreValue">0</span>
+                </div>
+                <p class="text-muted mb-4 pb-4 border-bottom fw-medium">Overall Assessment Score</p>
+
+                <h5 class="text-start fw-bold mb-4 text-dark">
+                    <i class="fa-solid fa-briefcase text-primary me-2"></i> Top Recommended Jobs
+                </h5>
+
+                <div id="jobsList" class="text-start">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('cvForm').addEventListener('submit', async function (e) {
+            e.preventDefault(); // Prevent standard form submission
+
+            // Target DOM elements
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const resultCard = document.getElementById('resultCard');
+            const jobsList = document.getElementById('jobsList');
+
+            // Reset UI state for new submission
+            resultCard.classList.add('d-none');
+            loading.classList.remove('d-none');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i> Processing Request...';
+            jobsList.innerHTML = '';
+
+            // Construct form data payload
+            const formData = new FormData();
+            formData.append('Name', document.getElementById('name').value);
+            formData.append('Age', document.getElementById('age').value);
+            formData.append('Country', document.getElementById('country').value);
+            formData.append('CvFile', document.getElementById('cvFile').files[0]);
+
+            try {
+                // Execute POST request to the backend API
+                const response = await fetch('/api/Cv/evaluate', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Update score value
+                    document.getElementById('scoreValue').innerText = result.data.score;
+
+                    // Parse and render suggested jobs
+                    const jobs = JSON.parse(result.data.suggestedJobs);
+                    jobs.forEach(job => {
+                        const div = document.createElement('div');
+                        div.className = 'job-item d-flex justify-content-between align-items-center flex-wrap gap-2';
+                        div.innerHTML = `
+                                    <div class="fw-semibold text-dark fs-6">${job.title}</div>
+                                    <span class="badge bg-light text-dark border salary-badge">
+                                        <i class="fa-solid fa-money-bill-wave text-success me-1"></i> ${job.salary}
+                                    </span>
+                                `;
+                        jobsList.appendChild(div);
+                    });
+
+                    // Reveal results and smooth scroll down
+                    resultCard.classList.remove('d-none');
+                    resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    alert('An error occurred during the CV evaluation process.');
+                }
+            } catch (error) {
+                alert('Server Connection Error. Please ensure the backend is running.');
+                console.error('API Fetch Error:', error);
+            } finally {
+                // Restore button state and hide loader
+                loading.classList.add('d-none');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles me-2"></i> Analyze & Evaluate CV';
+            }
+        });
+    </script>
+</body>
+</html>

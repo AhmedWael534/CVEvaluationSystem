@@ -1,0 +1,6 @@
+@CvEvaluationSystem_HostAddress = http://localhost:5074
+
+GET {{CvEvaluationSystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
